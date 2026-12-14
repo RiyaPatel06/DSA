@@ -1,24 +1,29 @@
 class Solution {
     public void nextPermutation(int[] nums) {
         int n=nums.length;
-        int index=-1;
+        int idx=-1;
         for(int i=n-2;i>=0;i--){
             if(nums[i]<nums[i+1]){
-                index=i;
+                idx=i;
                 break;
             }
+
         }
-        if(index==-1){
+        //if no idx found
+        if(idx==-1){
+            //reverse the entire arr
             reverse(nums,0,n-1);
             return;
         }
-        for(int i=n-1;i>index;i--){
-            if(nums[i]>nums[index]){
-                swap(nums,i,index);
+        //find just larger element
+        for(int i=n-1;i>idx;i--){
+            if(nums[i]>nums[idx]){
+                swap(nums,i,idx);
                 break;
             }
         }
-        reverse(nums,index+1,n-1);
+        //reverse part after idx
+        reverse(nums,idx+1,n-1);
         
 
         
